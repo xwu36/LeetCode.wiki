@@ -37,7 +37,7 @@ public int binarySearch(int[] data, int key) {
 ```
 
 ### 2. Find the position
-Find the right insert position for a number in a sorted array:
+Use the given number to substitute a number in a sorted array, find the right position for this given number which makes the array after replacement still sorted.
 
 input:
 data = [3, 4, 6], 
@@ -45,8 +45,28 @@ data = [3, 4, 6],
 key = 0, 2, 3, 5, 8
 
 output:
-res = 0, 0, 1, 2, -1
+res = 0, 0, 0, 1, 2
 
-explain: for key = 0, if it is inserted into the input array, it should be at the first position.
+explain: for key = 0, if it is inserted into the input array, it should be at the first position.````
+
+```
+public int binarySearch(int[] data, int key) {
+	int low = 0;
+	int high = data.length - 1;      
+	while(high >= low) {
+		int middle = (low + high) / 2;
+		if(data[middle] == key) {
+			return middle;
+		}
+		if(data[middle] < key) {
+			low = middle + 1;
+		}
+		if(data[middle] > key) {
+			high = middle - 1;
+		}
+	}
+	return low - 1;               // the only difference compared with the above code
+}
+```
 
 
