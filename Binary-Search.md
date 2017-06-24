@@ -47,10 +47,10 @@ key = 0, 2, 3, 5, 8
 output:
 res = 0, 0, 0, 1, 2
 
-explain: for key = 0, if it is inserted into the input array, it should be at the first position.````
+explain: for key = 0, if it is inserted into the input array, it should be at the first position.
 
 ```
-public int binarySearch(int[] data, int key) {
+public int binarySearchForReplacement(int[] data, int key) {
 	int low = 0;
 	int high = data.length - 1;      
 	while(high >= low) {
@@ -65,8 +65,12 @@ public int binarySearch(int[] data, int key) {
 			high = middle - 1;
 		}
 	}
-	return low - 1;               // the only difference compared with the above code
+	return low - 1 < 0 ? 0 : low - 1;                 // the only difference compared with the above code
 }
 ```
+> See Problem #74. Search a 2D Matrix 
+
+
+
 
 
