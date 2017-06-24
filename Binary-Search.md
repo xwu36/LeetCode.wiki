@@ -68,6 +68,8 @@ public int binarySearchForReplacement(int[] data, int key) {
 	return low - 1 < 0 ? 0 : low - 1;                 // the only difference compared with the above code
 }
 ```
+int this case, the largest number less or equal than key would be replaced.
+change return low - 1 to low, can have the least number greater than key replaced
 > See Problem #74. Search a 2D Matrix 
 
 
