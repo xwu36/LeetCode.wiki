@@ -116,6 +116,11 @@ public int findMin(int[] num) {
         return num[lo];
 }
 ```
+> See Problem #153. Find Minimum in Rotated Sorted Array
+
+> See Problem #154. Find Minimum in Rotated Sorted Array II
+ 
+
 
 
 
