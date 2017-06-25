@@ -75,9 +75,21 @@ change return low - 1 to low, can have the least number greater than key been re
 ### 3. Find The Upper Bound and Lower Bound using Binary Search
 
 The lower and upper bound of a binary search are the lowest and highest position where the value could be inserted without breaking the ordering.
+```
+Take, for example, a sorted range
+1 2 3 4 5 5 5 6 7 9
+In a binary search for 3, we will have
+   v-- lower bound
+1 2 3 4 5 5 5 6 7 9
+     ^-- upper bound
+And in a binary search for 5:
+       v-- lower bound
+1 2 3 4 5 5 5 6 7 9
+             ^-- upper bound
+```
 
 ```
-public static int binarySearchForUpperbound(int[] data, int key) {
+public int binarySearchForUpperbound(int[] data, int key) {
 	int low = 0;
 	int high = data.length;      
 	while(high > low) {
@@ -90,8 +102,10 @@ public static int binarySearchForUpperbound(int[] data, int key) {
 	}
 	return low;               // the only difference compared with the above code
 }
-	
-public static int binarySearchForLowerBound(int[] data, int key) {
+```
+
+```	
+public int binarySearchForLowerBound(int[] data, int key) {
 	int low = 0;
 	int high = data.length;      
 	while(high > low) {
