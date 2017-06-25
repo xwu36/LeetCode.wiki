@@ -37,7 +37,7 @@ public int binarySearch(int[] data, int key) {
 ```
 
 ### 2. Find the position
-Use the given number to substitute a number in a sorted array, find the right position for this given number which makes the array after replacement still sorted.
+Given an array containing distinct elements, use the given number to substitute a number in a sorted array, find the right position for this given number which makes the array after replacement still sorted.
 
 input:
 data = [3, 4, 6], 
@@ -69,10 +69,44 @@ public int binarySearchForReplacement(int[] data, int key) {
 }
 ```
 int this case, the largest number less or equal than key would be replaced.
-change return low - 1 to low, can have the least number greater than key replaced
+change return low - 1 to low, can have the least number greater than key been replaced
 > See Problem #74. Search a 2D Matrix 
 
-### 3. Find Minimum in Rotated Sorted Array
+### 3. Find The Upper Bound and Lower Bound using Binary Search
+
+The lower and upper bound of a binary search are the lowest and highest position where the value could be inserted without breaking the ordering.
+
+```
+public static int binarySearchForUpperbound(int[] data, int key) {
+	int low = 0;
+	int high = data.length;      
+	while(high > low) {
+		int middle = (low + high) / 2;
+		if(data[middle] <= key) {
+			low = middle + 1;
+		}else{
+			high = middle;
+		}
+	}
+	return low;               // the only difference compared with the above code
+}
+	
+public static int binarySearchForLowerBound(int[] data, int key) {
+	int low = 0;
+	int high = data.length;      
+	while(high > low) {
+		int middle = (low + high) / 2;
+		if(data[middle] >= key) {
+			high = middle;
+		}else{
+			low = middle + 1;
+		}
+	}
+	return low;               // the only difference compared with the above code
+}
+```
+
+### 4. Find Minimum in Rotated Sorted Array
 
 Suppose an array sorted in ascending order is rotated at some pivot unknown to you beforehand.
 
