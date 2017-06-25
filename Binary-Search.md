@@ -72,6 +72,55 @@ int this case, the largest number less or equal than key would be replaced.
 change return low - 1 to low, can have the least number greater than key replaced
 > See Problem #74. Search a 2D Matrix 
 
+### 3. Find Minimum in Rotated Sorted Array
+
+Suppose an array sorted in ascending order is rotated at some pivot unknown to you beforehand.
+
+(i.e., 0 1 2 4 5 6 7 might become 4 5 6 7 0 1 2).
+
+Find the minimum element.
+
+```
+public int findMin(int[] nums) {
+        int low = 0;
+        int high = nums.length - 1;
+        while(low < high){
+            int middle = (low + high) / 2;
+            if(nums[middle] < nums[nums.length - 1]){
+                high = middle;
+            }else{
+                low = middle + 1;
+            }
+        }
+        return nums[low];
+}
+```
+If the array may contain duplicates.
+
+```
+public int findMin(int[] num) {
+        int lo = 0;
+        int hi = num.length - 1;  
+        while(lo < hi) {
+            int mid = lo + (hi - lo) / 2;        
+            if (num[mid] > num[hi]) {
+                lo = mid + 1;
+            }
+            else if (num[mid] < num[hi]) {
+                hi = mid;
+            }
+            else { // when num[mid] and num[hi] are same
+                hi--;
+            }
+        }
+        return num[lo];
+}
+```
+
+
+
+
+
 
 
 
