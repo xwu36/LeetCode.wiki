@@ -5,7 +5,7 @@ A disjoint-set data structure is a data structure that keeps track of a set of e
 
 > Union: Join two subsets into a single subset.
 
-### Problem Use Array Data Structure
+### 1. Use Array Data Structure
 
 input graph shown as below: 
 
