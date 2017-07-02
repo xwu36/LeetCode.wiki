@@ -37,6 +37,7 @@ You are given coins of different denominations and a total amount of money amoun
 > Note:
 > You may assume that you have an infinite number of each kind of coin.
 1. Write a function to compute the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+
 See Problem #322. Coin Change
 
 Example 1:
@@ -88,6 +89,7 @@ public static int coinChangeMax(int[] coins, int amount){
 > Note:
 > You may assume that you only have a finite number of given coins.
 1. Write a function to compute the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+
 See Problem #416. Partition Equal Subset Sum
 
 Example 1:
@@ -113,6 +115,7 @@ public static int coinChangeOnceMin(int[] coins, int amount){
 ```
 
 2. Write a function to compute the most number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+
 See Problem #474. Ones and Zeroes
 
 Example 1:
