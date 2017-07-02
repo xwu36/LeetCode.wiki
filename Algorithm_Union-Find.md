@@ -18,9 +18,10 @@ output should be: find a cycle
 ```
 public static void main(String[] args) {
 	// TODO Auto-generated method stub
-	int[][] edges = {{0, 1}, {1, 2}, {0, 2}};
+	int[][] edges = {{0, 1}, {1, 2}};
 	int[] parent = new int[3];
-	Arrays.fill(parent, -1);
+	for(int i = 0; i < parent.length; i++)
+		parent[i] = i;
 	for(int i = 0; i < edges.length; i++){
 		int lParent = find(parent, edges[i][0]);
 		int rParent = find(parent, edges[i][1]);
@@ -34,7 +35,7 @@ public static void main(String[] args) {
 }
 
 private static int find(int[] parent, int i){
-	if(parent[i] == -1)
+	if(parent[i] == i)
 		return i;
 	return find(parent, parent[i]);
 }
@@ -45,5 +46,6 @@ private static void union(int parent[], int x, int y){
 	parent[xSet] = ySet;
 }
 ```
+See Problem #547. Friend Circles, Problem #130. Surrounded Regions.
 
 
