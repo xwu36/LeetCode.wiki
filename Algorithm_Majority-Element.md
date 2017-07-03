@@ -3,6 +3,7 @@
 The algorithm for first phase that works in O(n) is known as Moore’s Voting Algorithm. Basic idea of the algorithm is if we cancel out each occurrence of an element e with all the other elements that are different from e then e will exist till end if it is a majority element.
 
 findCandidate(a[], size)
+
 See Problem #169. Majority Element
 
 1.  Initialize index and count of majority element
