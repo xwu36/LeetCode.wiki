@@ -8,7 +8,7 @@ Therefore, the maximum value that can be obtained from n items is max of followi
 1) Maximum value obtained by n-1 items and W weight (excluding nth item).
 2) Value of nth item plus maximum value obtained by n-1 items and W minus weight of the nth item (including nth item).
 
-If weight of nth item is greater than W, then the nth item cannot be included and case 1 is the only possibility.``````
+If weight of nth item is greater than W, then the nth item cannot be included and case 1 is the only possibility.
 
 ```
 // Returns the maximum value that can be put in a knapsack of capacity W
