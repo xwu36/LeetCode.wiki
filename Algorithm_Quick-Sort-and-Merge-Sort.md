@@ -89,3 +89,4 @@ private void mergesort(int[] arr, int l, int m, int r) {
 	}
 }
 ```
+Time complexity of Merge Sort is \Theta(nLogn) in all 3 cases (worst, average and best) as merge sort always divides the array in two halves and take linear time to merge two halves.
