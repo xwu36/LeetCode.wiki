@@ -28,6 +28,21 @@ Return 1 since the palindrome partitioning ["aa","b"] could be produced using 1 
 ```
 ***
 ### 234. Palindrome Linked List
-reverse the linked list and split it into 2 halves.
+> SOLUTION: reverse the linked list and split it into 2 halves.
 ***
-
+### 266. Palindrome Permutation
+Given a string, determine if a permutation of the string could form a palindrome.
+For example,
+"code" -> False, "aab" -> True, "carerac" -> True.
+> SOLUTION: Use set
+### 267. Palindrome Permutation II
+Given a string s, return all the palindromic permutations (without duplicates) of it. Return an empty list if no palindromic permutation could be form.
+For example:
+Given s = "aabb", return ["abba", "baab"].
+Given s = "abc", return [].
+> SOLUTION: Split the input evenly, and generate all permutations(II) and concatenate it with its reverse string.
+***
+### 336. Palindrome Pairs 
+Given a list of unique words, find all pairs of distinct indices (i, j) in the given list, so that the concatenation of the two words, i.e. words[i] + words[j] is a palindrome.
+> SOLUTION: Trie
+### 
