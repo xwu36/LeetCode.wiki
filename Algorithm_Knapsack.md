@@ -161,7 +161,7 @@ Explanation: there are four ways to make up the amount:
         return counter[amount];
     }
 ```
-### Combination Sum IV
+### Combination Sum IV （Not Knapsack Problem, but code is similar）
 Given an integer array with all positive numbers and no duplicates, find the number of possible combinations that add up to a positive integer target.
 
 nums = [1, 2, 3]
