@@ -139,4 +139,53 @@ public static int coinChangeMax(int[] coins, int amount){
 	return opt[amount] < 0 ? -1 : opt[amount];
 }
 ```
+### Coin Change 2 （Not Knapsack Problem, but code is similar）
+You are given coins of different denominations and a total amount of money. Write a function to compute the number of combinations that make up that amount. You may assume that you have infinite number of each kind of coin.
+
+Input: amount = 5, coins = [1, 2, 5]
+Output: 4
+Explanation: there are four ways to make up the amount:
+5=5
+5=2+2+1
+5=2+1+1+1
+5=1+1+1+1+1
+```
+    public int change(int amount, int[] coins) {
+        int[] counter = new int[amount + 1];
+        counter[0] = 1;
+        for(int i = 0; i < coins.length; i++){
+            for(int j = coins[i]; j <= amount; j++){
+                counter[j] += counter[j - coins[i]];
+            }
+        }
+        return counter[amount];
+    }
+```
+### Combination Sum IV
+Given an integer array with all positive numbers and no duplicates, find the number of possible combinations that add up to a positive integer target.
+
+nums = [1, 2, 3]
+target = 4
+
+The possible combination ways are:
+(1, 1, 1, 1)
+(1, 1, 2)
+(1, 2, 1)
+(1, 3)
+(2, 1, 1)
+(2, 2)
+(3, 1)
+```
+    public int combinationSum4(int[] coins, int amount) {
+        int[] opt = new int[amount + 1];
+        opt[0] = 1;
+        for(int i = 1; i < opt.length; i++){
+            for(int j = 0; j < coins.length; j++){
+                if(i >= coins[j])
+                    opt[i] += opt[i - coins[j]];
+            }
+        }
+        return opt[amount];
+    }
+```
 
