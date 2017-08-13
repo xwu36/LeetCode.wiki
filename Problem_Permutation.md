@@ -34,7 +34,7 @@ public class Solution {
     }
 }
 ```
-Permutation
+### Permutation
 ```
 public class Solution {
     List<List<Integer>> res = new ArrayList<List<Integer>>();
@@ -66,3 +66,6 @@ public class Solution {
     }
 }
 ```
+Combination II, Subset II, Three Sum, Four Sum
+
+if condition: if(i != sp && arr[i] == arr[i - 1]) continue;
