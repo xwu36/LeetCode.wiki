@@ -4,3 +4,5 @@ Trie is an efficient information retrieval data structure. Using trie, search co
 ### Problem# 211. Add and Search Word - Data structure design
 ### Problem# 212. Word Search II
 ### Problem# 421. Maximum XOR of Two Numbers in an Array
+### Problem# 336. Palindrome Pairs
+### 648. Replace Words
