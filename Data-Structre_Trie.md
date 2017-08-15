@@ -7,3 +7,4 @@ Trie is an efficient information retrieval data structure. Using trie, search co
 ### Problem# 336. Palindrome Pairs
 ### Problem# 648. Replace Words
 ### Problem# 642. Design Search Autocomplete System
+### Problem# 425. Word Squares
