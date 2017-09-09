@@ -23,3 +23,59 @@ Using Trie
 Note: every time we return true or false for recursive call so that if there is one possible concatenation way we can find
 for a word, we don't need to explore the other ways.
 ```
+```
+code:
+class Solution {
+    private List<String> list = new ArrayList<String>();
+    public List<String> findAllConcatenatedWordsInADict(String[] words) {
+        Trie tree = new Trie();
+        tree.buildTree(words);
+        for(String word : words)
+            if(tree.searchTree(word, 0))
+                list.add(word);
+        return list;
+    }
+    
+    class TrieNode{
+        private TrieNode[] children = new TrieNode[26];
+        private String word = null;
+        private int len = 0;
+    }
+    
+    class Trie{
+        TrieNode root = new TrieNode();
+        
+        public void buildTree(String[] words){
+            for(String word: words){
+                TrieNode node = root;
+                for(int i = 0; i < word.length(); i++){
+                    int cur = word.charAt(i) - 'a';
+                    if(node.children[cur] == null)
+                        node.children[cur] = new TrieNode();
+                    node = node.children[cur];
+                }
+                node.word = word;
+                node.len = word.length();
+            }  
+        }
+        
+        public boolean searchTree(String word, int sp){
+            TrieNode node = root;
+            for(int i = sp; i < word.length(); i++){
+                int cur = word.charAt(i) - 'a';
+                if(node.children[cur] == null)
+                    return false;
+                node = node.children[cur];
+                if(node.word != null){
+                    if(i == word.length() - 1 && node.len != word.length()){
+                        return true;
+                    }else
+                        if(searchTree(word, i + 1))
+                            return true;
+                }
+            }
+            return false;
+        }
+    }
+}
+```
