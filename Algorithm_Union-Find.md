@@ -46,6 +46,6 @@ private static void union(int parent[], int x, int y){
 	parent[xSet] = ySet;
 }
 ```
-See Problem #547. Friend Circles, Problem #130. Surrounded Regions.
+See Problem #547. Friend Circles, Problem #130. Surrounded Regions. Problem #261. Graph Valid Tree
 
 
