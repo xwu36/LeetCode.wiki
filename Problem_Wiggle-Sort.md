@@ -55,5 +55,66 @@ public class Solution {
 }
 ```
 ```
+class Solution {
+   public void wiggleSort(int[] nums) {
+        int median = findKthLargest(nums, (nums.length + 1) / 2);
+        int n = nums.length;
 
+        int left = 0, i = 0, right = n - 1;
+
+        while (i <= right) {
+
+            if (nums[newIndex(i,n)] > median) {
+                swap(nums, newIndex(left++,n), newIndex(i++,n));
+            }
+            else if (nums[newIndex(i,n)] < median) {
+                swap(nums, newIndex(right--,n), newIndex(i,n));
+            }
+            else {
+                i++;
+            }
+        }
+
+
+    }
+
+    private int newIndex(int index, int n) {
+        return (1 + 2*index) % (n | 1);
+    }
+    
+    public int findKthLargest(int[] nums, int k) {
+        int n = nums.length;
+        if(n == 0 || k > n)
+            return 0;
+        int l = 0;
+        int r = n - 1;
+        while(l <= r){
+            int m = partition(nums, l, r);
+            if(m == k - 1) return nums[m];
+            else if(m < k)
+                l = m + 1;
+            else 
+                r = m - 1;
+        }
+        return -1;
+    }
+    
+    public int partition(int[] nums, int l, int r){
+        int j = l + 1;
+        for(int i = l + 1; i <= r; i++){
+            if(nums[i] >= nums[l]){
+                swap(nums, i, j);
+                j++;
+            }
+        }
+        swap(nums, l, j - 1);
+        return j - 1;
+    }
+    
+    public void swap(int[] nums, int i, int j){
+        int tmp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = tmp;
+    }
+}
 ```
