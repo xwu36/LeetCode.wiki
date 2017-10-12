@@ -1,11 +1,14 @@
-# Moore’s Voting Algorithm
+### 169. Majority Element
+**Problem:**
+```
+Given an array of size n, find the majority element. The majority element is the element that appears more than ⌊ n/2 ⌋ times.
 
-The algorithm for first phase that works in O(n) is known as Moore’s Voting Algorithm. Basic idea of the algorithm is if we cancel out each occurrence of an element e with all the other elements that are different from e then e will exist till end if it is a majority element.
+You may assume that the array is non-empty and the majority element always exist in the array.
+```
+**Algorithm:**
 
-findCandidate(a[], size)
-
-See Problem #169. Majority Element
-
+_1. Boyer–Moore majority vote algorithm_
+```
 1.  Initialize index and count of majority element
      maj_index = 0, count = 1
 
@@ -15,9 +18,9 @@ See Problem #169. Majority Element
         count--;(c) If count == 0
           maj_index = i;
           count = 1
-
 3.  Return a[maj_index]
-
+```
+**Code:**
 ```
 public int majorityElement(int[] nums) {
     int count = 1;
@@ -35,10 +38,38 @@ public int majorityElement(int[] nums) {
     return candidate;
 }
 ```
+
+_2. Bit manipulation_
+```
+We can tackle this problem as single number II,
+for one bit, if it is 1 in majority number, we will have more 1s than 0s, if it is 0 in majority, we will have less 1s.
+```
+**Code:**
+```
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+        if(n == 0) return 0;
+        int res = 0;
+        for(int i = 0; i < 32; i++){
+            int one = 0;
+            for(int num : nums){
+                if(((num >> i) & 1) != 0)
+                    one++;
+            }
+            if(one * 2 > n)
+                res |= (1 << i);      
+        }
+        return res;
+    }
+}
+```
 ### Problem #229. Majority Element II
-
+**Problem:**
+```
 Given an integer array of size n, find all elements that appear more than ⌊ n/3 ⌋ times. The algorithm should run in linear time and in O(1) space.
-
+```
+**Code:**
 ```
 public List<Integer> majorityElement(int[] nums) {
     List<Integer> res = new ArrayList<>();
