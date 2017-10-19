@@ -73,3 +73,65 @@ public class Solution {
     }
 }
 ```
+
+***
+
+**Problem:**
+```
+Given an array of integers nums and a positive integer k, find whether it's possible to divide this array into k non-empty subsets whose sums are all equal.
+
+Example 1:
+Input: nums = [4, 3, 2, 3, 5, 2, 1], k = 4
+Output: True
+Explanation: It's possible to divide it into 4 subsets (5), (1, 4), (2,3), (2,3) with equal sums.
+Note:
+
+1 <= k <= len(nums) <= 16.
+0 < nums[i] < 10000.
+```
+**Code:**
+```
+class Solution {
+    private Map<Integer, Boolean> lookup = new HashMap<>();
+    public boolean canPartitionKSubsets(int[] nums, int k) {
+        int n = nums.length;
+        if(n == 0) return false;
+        int sum = 0;
+        for(int num : nums) sum += num;
+        if(sum % k != 0) return false;
+        sum = sum / k;
+        boolean[] visited = new boolean[n + 1];
+        return dfs(sum, k, nums, visited, n, sum);
+    }
+    
+    public boolean dfs(int sum, int k, int[] nums, boolean[] visited, int n, int ori){
+        int cur = format(visited);
+        if(k == 0) return true;
+        if(lookup.get(cur) != null) return lookup.get(cur);
+        for(int i = 0; i < n; i++){
+            if(!visited[i] && sum - nums[i] >= 0){
+                visited[i] = true;
+                if(sum - nums[i] == 0 && dfs(ori, k - 1, nums, visited, n, ori)){
+                    lookup.put(cur, true);
+                    return true;
+                }else if(sum - nums[i] > 0 && dfs(sum - nums[i], k - 1, nums, visited, n, ori)){
+                    lookup.put(cur, true);
+                    return true;
+                }
+                visited[i] = false;
+            }
+        }
+        lookup.put(cur, false);
+        return false;
+    }
+    
+    public int format(boolean[] visited){
+        int res = 0;
+        for(int i = 0; i < visited.length; i++){
+            res <<= 1;
+            if(visited[i]) res |= 1;
+        }
+        return res;
+    }
+}
+```
