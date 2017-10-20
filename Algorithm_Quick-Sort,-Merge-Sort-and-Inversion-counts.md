@@ -67,24 +67,14 @@ private void mergesort(int[] arr, int l, int m, int r) {
 	for(int i = 0; i < right.length; i++)
 		right[i] = arr[m + 1 + i];
 	int l1 = 0, r1 = 0, k = l;
-	while(l1 < m - l + 1 && r1 < r - m){
-		if(left[l1] <= right[r1]){
+	while(l1 < m - l + 1 || r1 < r - m){
+		if(r1 >= r - m || (l1 < m - l + 1 && left[l1] <= right[r1])){
 			arr[k] = left[l1];
 			l1++;
 		}else{
 			arr[k] = right[r1];
 			r1++;
 		}
-		k++;
-	}
-	while(l1 < m - l + 1){
-		arr[k] = left[l1];
-		l1++;
-		k++;
-	}
-	while(r1 < r - m){
-		arr[k] = right[r1];
-		r1++;
 		k++;
 	}
 }
