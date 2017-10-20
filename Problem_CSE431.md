@@ -89,3 +89,12 @@ public class ClosestPairofPoints {
 	}
 }
 ```
+
+***
+
+### Counting Inversions Via Binary Search Tree (BST)
+```
+See Problem: 315. Count of Smaller Numbers After Self
+We also can use merge sort to solve this problem. If all the numbers are unique, for each merge sort step, the increment is l1 for the right part. If we have duplicates, it is complicated.
+```
+***
