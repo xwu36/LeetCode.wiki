@@ -14,6 +14,9 @@ while i <= n1 or j <= n2
      append C[j] to A; j   j + 1
 return (A; count)
 ```
+
+***
+
 ### Closest Pair of Points
 http://www.geeksforgeeks.org/closest-pair-of-points/
 
