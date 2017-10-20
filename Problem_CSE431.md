@@ -1,0 +1,88 @@
+# Divide and Conquer
+### Inversion Count
+**Algorithm:**
+```
+If both B and C are sorted, then we can compute m in O(n) time!
+Procedure that merges B and C and counts inversions between B and C at the same time
+count = 0;
+A = []; i = 1; j = 1
+while i <= n1 or j <= n2
+  if j > n2 or (i <= n1 and B[i] <= C[j]) then
+     append B[i] to A; i = i + 1
+     count = count + (j - 1)
+  else
+     append C[j] to A; j   j + 1
+return (A; count)
+```
+### Closest Pair of Points
+http://www.geeksforgeeks.org/closest-pair-of-points/
+
+**Problem:**
+```
+We are given an array of n points in the plane, and the problem is to find out the closest pair of points in the array.
+```
+**Algorithm:**
+```
+1) Find the middle point in the sorted array, we can take P[n/2] as middle point.
+2) Divide the given array in two halves. The first subarray contains points from P[0] to P[n/2]. 
+The second subarray contains points from P[n/2+1] to P[n-1].
+3) Recursively find the smallest distances in both subarrays. Let the distances be dl and dr. 
+Find the minimum of dl and dr. Let the minimum be d.
+4) From above 3 steps, we have an upper bound d of minimum distance. Now we need to consider the pairs such that one point in pair is from left half and other is from right half. 
+Consider the vertical line passing through passing through P[n/2] and find all points whose x coordinate is closer than d to the middle vertical line. 
+Build an array strip[] of all such points.
+5) Sort the array strip[] according to y coordinates. This step is O(nLogn). It can be optimized to O(n) by recursively sorting and merging.
+6) Find the smallest distance in strip[]. This is tricky. From first look, it seems to be a O(n^2) step, but it is actually O(n). 
+It can be proved geometrically that for every point in strip, we only need to check at most 7 points after it (note that strip is sorted according to Y coordinate). 
+See this for more analysis.
+7) Finally return the minimum of d and distance calculated in above step (step 6)
+```
+**Code:**
+```
+public class ClosestPairofPoints {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int[][] P = {{2, 3}, {12, 30}, {40, 50}, {5, 12}, {12, 21}, {3, 41}, {2, 13}, {12, 23}, {41, 50}, {5, 11}, {12, 20}, {3, 10}, {12,11}};
+		Arrays.sort(P, (a, b)->{
+			return a[0] - b[0];
+		});
+	    System.out.println(closest(P, 0, P.length - 1));
+	}
+	
+	public static double closest(int[][] P, int l, int r){
+		if(l >= r) return Double.MAX_VALUE;
+		if(l + 1 == r)
+			return distance(P, l, r);
+		int m = (r - l) / 2 + l;
+		double dl = closest(P, l, m);
+		double dr = closest(P, m + 1, r);
+		double d = Math.min(dl, dr);
+		List<Integer> tmp = new ArrayList<>();
+		for(int i = l; i <= r; i++){
+			if(Math.abs(P[i][0] - P[m][0]) <= d)
+				tmp.add(i);
+		}
+		double dm = stripCloset(tmp, P, d);
+		return Math.min(d, dm);
+	}
+	
+	private static double stripCloset(List<Integer> tmp, int[][] P, double d) {
+		// TODO Auto-generated method stub
+		Collections.sort(tmp, (a, b)->{
+			return P[a][1] - P[b][1];
+		});
+		double dm = Double.MAX_VALUE;
+		for(int i = 0; i < tmp.size(); i++){
+			for(int j = i + 1; j < tmp.size() && (P[j][1] - P[i][1] < d); j++){
+				dm = Math.min(dm, distance(P, i, j));
+			}
+		}
+		return dm;
+	}
+
+	public static double distance(int[][] P, int i, int j){
+		return Math.sqrt(Math.pow(P[i][0] - P[j][0], 2) + Math.pow(P[i][1] - P[j][1], 2));
+	}
+}
+```
