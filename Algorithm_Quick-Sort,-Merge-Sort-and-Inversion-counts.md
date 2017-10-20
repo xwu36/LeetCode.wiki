@@ -90,48 +90,39 @@ Example:
 The sequence 2, 4, 1, 3, 5 has three inversions (2, 1), (4, 1), (4, 3).
 
 ```
-private int sort(int[] arr, int l, int r) {
-	// TODO Auto-generated method stub
-	int inv_count = 0;
-	if(l < r){
-		int m = l + (r - l)/2;
-		inv_count = sort(arr, l, m);
-		inv_count += sort(arr, m + 1, r);
-		inv_count += mergesort(arr, l, m, r);
-	}
-	return inv_count;
-}
-
-private int mergesort(int[] arr, int l, int m, int r) {
-	int[] left = new int[m - l + 1];
-	int[] right = new int[r - m]; 
-	int inv_count = 0;
-	for(int i = 0; i < left.length; i++)
-		left[i] = arr[i + l];
-	for(int i = 0; i < right.length; i++)
-		right[i] = arr[m + 1 + i];
-	int l1 = 0, r1 = 0, k = l;
-	while(l1 < m - l + 1 && r1 < r - m){
-		if(left[l1] <= right[r1]){
-			arr[k] = left[l1];
-			l1++;
-		}else{
-			inv_count += m - l - l1 + 1;
-			arr[k] = right[r1];
-			r1++;
+	public static int inversion_merge(int[] nums, int l, int r){
+		int count = 0;
+		if(l < r){
+			int m = (r - l) / 2 + l;
+			count = inversion_merge(nums, l, m);
+			count += inversion_merge(nums, m + 1, r);
+			count += inversion_mergeSort(nums, l, m, r);
 		}
-		k++;
+		return count;
 	}
-	while(l1 < m - l + 1){
-		arr[k] = left[l1];
-		l1++;
-		k++;
+	
+	public static int inversion_mergeSort(int[] nums, int l, int m, int r){
+		int[] left = new int[m - l + 1];
+		int[] right = new int[r - m];
+		int count = 0;
+		for(int i = 0; i <= m - l; i++)
+			left[i] = nums[i + l];
+		for(int i = 0; i <= r - m - 1; i++)
+			right[i] = nums[i + m + 1];
+		int l1 = 0;
+		int l2 = 0;
+		int k = l;
+		while(l1 <= m - l || l2 <= r - m - 1){
+			if(l2 > r - m - 1 || (l1 <= m - l && left[l1] < right[l2])){
+				count += l2;
+				nums[k++] = left[l1];
+				l1++;
+			}else{
+//				count += m - l - l1 + 1;
+				nums[k++] = right[l2];
+				l2++;
+			}
+		}
+		return count;
 	}
-	while(r1 < r - m){
-		arr[k] = right[r1];
-		r1++;
-		k++;
-	}
-	return inv_count;
-}
 ```
