@@ -246,13 +246,13 @@ public class Kruskals {
 ```
 s  <- arbitrary vertex in G
 S <- empty; d(s) = 0 and d(v) = infi for every v belongs to V \ {s}
-Q <- empty queue, for each v belongs to V: Q:insert(v; d(v))
+Q <- empty heap, for each v belongs to V: Q:insert(v; d(v))
 while S != V, do
-  u <- Q:extract min()
+  u <- Q.extract_min()
   S.add(u)
   for each v belongs to V / S such that (u, v) = E
      if w(u, v) < d(v) then
-        d(v) <- w(u; v), Q:decrease key(v, d(v))
+        d(v) <- w(u; v), Q.decrease_key(v, d(v))
         pi(v) <- u
 return {(u, pi(u))| u belongs to V \ {s}}
 ```
