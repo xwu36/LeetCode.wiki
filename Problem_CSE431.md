@@ -289,3 +289,12 @@ while S != V, do
         pi(v) <- u
 return (pi, d)
 ```
+
+***
+
+# Dynamic Programming
+### Edit Distance with Insertions and Deletions
+**Algorithm:**
+```
+Obs. #OPs = length(A) + length(B) - 2  length(LCS(A, B))
+```
