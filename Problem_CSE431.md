@@ -178,9 +178,9 @@ class Solution {
 ```
 ***
 
-### Greedy:
-**Kruskal’s Minimum Spanning Tree Algorithm**
-**Problem:**
+# Greedy:
+### Kruskal’s Minimum Spanning Tree Algorithm
+**Algorithm:**
 ```
 1. Sort all the edges in non-decreasing order of their weight.
 2. Pick the smallest edge. Check if it forms a cycle with the spanning tree formed so far. If cycle is not formed, include this edge. Else, discard it.
@@ -226,13 +226,10 @@ public class Kruskals {
 	}
 }
 ```
-**Prim's Algorithm**
-**Problem:**
-```
-1. Sort all the edges in non-decreasing order of their weight.
-2. Pick the smallest edge. Check if it forms a cycle with the spanning tree formed so far. If cycle is not formed, include this edge. Else, discard it.
-3. Repeat step#2 until there are (V-1) edges in the spanning tree.
-```
+
+***
+
+### Prim's Algorithm
 **Algorithm:**
 ```
 1) Create a set mstSet that keeps track of vertices already included in MST.
@@ -255,4 +252,35 @@ while S != V, do
         d(v) <- w(u; v), Q.decrease_key(v, d(v))
         pi(v) <- u
 return {(u, pi(u))| u belongs to V \ {s}}
+```
+
+***
+
+### Dijkstra’s shortest path algorithm
+**Note: **
+```
+Reason for Considering Single Source Shortest Paths Problem
+We do not know how to solve s-t shortest path problem more
+eciently than solving single source shortest path problem
+```
+**Algorithm: **
+```
+1) Create a Min Heap of size V where V is the number of vertices in the given graph. Every node of min heap contains vertex number and distance value of the vertex.
+2) Initialize Min Heap with source vertex as root (the distance value assigned to source vertex is 0). The distance value assigned to all other vertices is INF (infinite).
+3) While Min Heap is not empty, do following
+…..a) Extract the vertex with minimum distance value node from Min Heap. Let the extracted vertex be u.
+…..b) For every adjacent vertex v of u, check if v is in Min Heap. If v is in Min Heap and distance value is more than weight of u-v plus distance value of u, then update the distance value of v.
+```
+**Code: **
+```
+S <- empty; d(s) = 0 and d(v) = infi for every v belongs to V \ {s}
+Q <- empty heap, for each v belongs to V: Q:insert(v; d(v))
+while S != V, do
+  u <- Q.extract_min()
+  S.add(u)
+  for each v belongs to V / S such that (u, v) = E
+     if d(u) + w(u, v) < d(v) then
+        d(v) <- d(u) + w(u, v), Q.decrease_key(v, d(v))
+        pi(v) <- u
+return (pi, d)
 ```
