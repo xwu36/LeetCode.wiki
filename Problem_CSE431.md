@@ -176,3 +176,53 @@ class Solution {
     }
 }
 ```
+***
+
+### Greedy:
+**Kruskal’s Minimum Spanning Tree Algorithm**
+**Problem:**
+```
+1. Sort all the edges in non-decreasing order of their weight.
+2. Pick the smallest edge. Check if it forms a cycle with the spanning tree formed so far. If cycle is not formed, include this edge. Else, discard it.
+3. Repeat step#2 until there are (V-1) edges in the spanning tree.
+```
+**Code:**
+```
+public class Kruskals {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int[][] edges = {{6, 7}, {2, 8}, {5, 6}, {1, 0}, {5, 2}, {6, 8}, {3, 2}, {7, 8}, {7, 0}, {2, 1}, {4, 3}, {4, 5}, {7, 1}, {5, 3}};
+		int[] cost = {1, 2, 2, 4, 4, 6, 7, 7, 8, 8, 9, 10, 11, 14};
+		int V = 9;
+		int E = cost.length;
+		kruskalMST(edges, cost, V, E);
+	}
+
+	public static void kruskalMST(int[][] edges, int[] cost, int V, int E){
+		int[] parents = new int[V];
+		for(int i = 0; i < V; i++)
+			parents[i] = i;
+		PriorityQueue<int[]> Q = new PriorityQueue<>((a, b)->{return a[0] - b[0];});
+		for(int k = 0; k < E; k++)
+			Q.add(new int[]{cost[k], k});
+		while(Q.size() > 0){
+			int k = Q.poll()[1];
+			int i = edges[k][0];
+			int j = edges[k][1];
+			int ip = find(parents, i);
+			int jp = find(parents, j);
+			if(ip != jp){
+				System.out.println(i + " -- " + j + " == " + cost[k]);
+				parents[ip] = jp;
+			}
+		}
+	}
+	
+	public static int find(int[] parents, int i){
+		if(parents[i] == i)
+			return i;
+		return find(parents, parents[i]);
+	}
+}
+```
