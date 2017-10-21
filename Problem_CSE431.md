@@ -258,7 +258,7 @@ return {(u, pi(u))| u belongs to V \ {s}}
 
 ### Dijkstra’s shortest path algorithm
 
-**Note: **
+**Note:**
 
 ```
 Reason for Considering Single Source Shortest Paths Problem
@@ -266,7 +266,7 @@ We do not know how to solve s-t shortest path problem more
 eciently than solving single source shortest path problem
 ```
 
-**Algorithm: **
+**Algorithm:**
 
 ```
 1) Create a Min Heap of size V where V is the number of vertices in the given graph. Every node of min heap contains vertex number and distance value of the vertex.
