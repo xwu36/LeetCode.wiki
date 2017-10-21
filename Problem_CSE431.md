@@ -264,6 +264,7 @@ return {(u, pi(u))| u belongs to V \ {s}}
 Reason for Considering Single Source Shortest Paths Problem
 We do not know how to solve s-t shortest path problem more
 eciently than solving single source shortest path problem
+Dijkstra's algorithm if we have negative edges!
 ```
 
 **Algorithm:**
