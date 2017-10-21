@@ -257,12 +257,14 @@ return {(u, pi(u))| u belongs to V \ {s}}
 ***
 
 ### Dijkstra’s shortest path algorithm
+
 **Note: **
 ```
 Reason for Considering Single Source Shortest Paths Problem
 We do not know how to solve s-t shortest path problem more
 eciently than solving single source shortest path problem
 ```
+
 **Algorithm: **
 ```
 1) Create a Min Heap of size V where V is the number of vertices in the given graph. Every node of min heap contains vertex number and distance value of the vertex.
@@ -271,7 +273,8 @@ eciently than solving single source shortest path problem
 …..a) Extract the vertex with minimum distance value node from Min Heap. Let the extracted vertex be u.
 …..b) For every adjacent vertex v of u, check if v is in Min Heap. If v is in Min Heap and distance value is more than weight of u-v plus distance value of u, then update the distance value of v.
 ```
-**Code: **
+
+**Code:**
 ```
 S <- empty; d(s) = 0 and d(v) = infi for every v belongs to V \ {s}
 Q <- empty heap, for each v belongs to V: Q:insert(v; d(v))
