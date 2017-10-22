@@ -422,3 +422,34 @@ We initialize the solution matrix same as the input graph matrix as a first step
         printSolution(dist);
     }
 ```
+
+***
+### Matrix Chain Multiplication
+**Problem:**
+```
+Given a sequence of matrices, find the most efficient way to multiply these matrices together. The problem is not actually to perform the multiplications, but merely to decide in which order to perform the multiplications.
+```
+**Algorithm:**
+```
+Similar as Burst Balloon problem.
+take num[k] as the last dimension which needed to be removed.
+```
+**Code:**
+```
+public static int MatrixChainOrder(int[] p){
+		if(p == null || p.length == 0)
+			return 0;
+		int n = p.length;
+		int[][] dp = new int[n][n];
+		for(int l = 2; l < n; l++){
+			for(int i = 0; i + l < n; i++){
+				int j = i + l;
+				dp[i][j] = Integer.MAX_VALUE;
+				for(int k = i + 1; k < j; k++){
+					dp[i][j] = Math.min(dp[i][j], dp[i][k] + dp[k][j] + p[i] * p[j] * p[k]);
+				}
+			}
+		}
+		return dp[0][n - 1];
+	}
+```
