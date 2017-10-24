@@ -84,7 +84,7 @@ class LFUCache {
  * obj.put(key,value);
  */
 ```
-### Problem 460. LFU Cache
+### 146. LRU Cache
 **Problem:**
 ```
 Design and implement a data structure for Least Recently Used (LRU) cache. It should support the following operations: get and put.
