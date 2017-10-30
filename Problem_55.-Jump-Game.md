@@ -11,6 +11,11 @@ A = [2,3,1,1,4], return true.
 
 A = [3,2,1,0,4], return false.
 ```
+**Algorithm:**
+```
+Greedy:
+Consider all the previous steps which reach current index, and peek the greatest one.
+```
 **Code:**
 ```
 class Solution {
